@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOBLESS.COM – Jobs in Kampala, Entebbe Road and across Uganda</title>
+<meta name="description" content="Find hourly, daily and permanent jobs around Uganda. No CV needed for small jobs.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== 2. MENU (top bar) ===== -->
+<header class="nav"><nav class="wrap nav-row" aria-label="Main menu">
+  <span class="logo" data-go="home" id="logoTop"></span>
+  <ul class="links" id="links">
+    <li><a data-go="jobs">Find Jobs</a></li><li><a data-go="hourly">Hourly Jobs</a></li>
+    <li><a data-go="home" data-scroll="categories">Categories</a></li><li><a data-go="home" data-scroll="how">How It Works</a></li>
+    <li><a data-go="employers">For Employers</a></li><li><a data-go="dashboard">Sign In</a></li>
+    <li><a class="btn gold small" data-go="dashboard">Get Started</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open or close menu">☰</button>
+</nav></header>
+
+<main>
+<!-- ===== 3. HOME PAGE ===== -->
+<div id="view-home" data-view>
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <h1>Find work. Earn money. Move forward.</h1>
+      <p class="lead">Discover hourly, daily and permanent jobs around Uganda. No complicated applications. Just opportunities.</p>
+      <form class="search" id="heroSearch" role="search">
+        <input id="heroWhat" placeholder="What job are you looking for?" aria-label="What job are you looking for?">
+        <input id="heroWhere" placeholder="Where do you want to work?" aria-label="Where do you want to work?">
+        <button class="btn gold">🔍 Find Jobs</button>
+      </form>
+      <div class="chips" id="quick">
+        <button class="chip" data-q="hour">Hourly Jobs</button><button class="chip" data-q="day">Daily Jobs</button>
+        <button class="chip" data-q="part">Part-time</button><button class="chip" data-q="month">Full-time</button>
+        <button class="chip" data-q="weekend">Weekend Jobs</button><button class="chip" data-q="noexp">No Experience Needed</button>
+      </div>
+      <p style="margin-top:18px">📍 Starting in Kampala and Entebbe Road</p>
+    </div>
+    <!-- HERO PICTURE: put a file called hero.jpg inside a folder named images, next to this file -->
+    <div class="slot-holder" data-name="HERO_IMAGE_PLACEHOLDER" data-file="hero.jpg" data-ratio="4/5"></div>
+  </div></section>
+
+  <section class="wrap section"><h2>Hourly and daily jobs</h2>
+    <p class="muted" style="margin-bottom:18px">Small jobs that pay by the hour or the day. <b>No CV required.</b></p>
+    <div class="grid" id="homeJobs"></div>
+    <p style="margin-top:20px"><a class="btn green" data-go="hourly">See all hourly jobs</a></p></section>
+
+  <section class="band section"><div class="wrap"><h2>Jobs near you</h2>
+    <p class="muted">Click a place, then click a pin to see the job.</p>
+    <div class="chips" id="placeChips" style="margin:12px 0 16px"></div>
+    <div class="map" id="map">Loading map… (needs internet)</div></div></section>
+
+  <section id="categories" class="wrap section"><h2>Browse by category</h2>
+    <div class="grid" id="catGrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:16px"></div></section>
+
+  <section id="how" class="wrap section"><h2>How it works</h2><div class="steps" style="margin-top:16px">
+    <div class="step"><h3>Find a job</h3><p class="muted">Search by job, place or pay. Use the map to see work near you.</p></div>
+    <div class="step"><h3>Apply in a minute</h3><p class="muted">For small jobs you only need your name, phone, place and a National ID tick. No CV.</p></div>
+    <div class="step"><h3>Go to work and get paid</h3><p class="muted">The employer calls you with the details. Bring your National ID.</p></div></div></section>
+
+  <section class="wrap section split">
+    <div class="slot-holder" data-name="ABOUT_IMAGE_PLACEHOLDER" data-file="about.jpg" data-ratio="4/3"></div><!-- about.jpg -->
+    <div><h2>Built for Uganda</h2><p class="muted">JOBLESS.COM connects people who want to work with employers who need help today. We start in Kampala and Entebbe Road and grow from there.</p>
+    <p style="margin-top:14px">Need help? Call <a class="phoneLink"><b class="phoneShown"></b></a> or <a class="waLink" target="_blank" rel="noopener"><b>chat on WhatsApp</b></a>.</p></div></section>
+
+  <section class="band section"><div class="wrap split">
+    <div><h2>Need workers? Post a job in minutes.</h2><p class="muted" style="margin:8px 0 16px">Cleaners, drivers, event helpers, shop attendants and more. Set the pay, the hours and the place.</p><a class="btn green" data-go="employers">For Employers</a></div>
+    <div class="slot-holder" data-name="EMPLOYER_IMAGE_PLACEHOLDER" data-file="employers.jpg" data-ratio="4/3"></div><!-- employers.jpg -->
+  </div></section>
+</div>
+
+<!-- ===== 4. JOBS PAGE (also used for Hourly Jobs) ===== -->
+<div id="view-jobs" data-view hidden><div class="wrap section">
+  <h2 id="jobsTitle">Find jobs</h2><p class="muted" id="jobsSub"></p>
+  <div class="filters">
+    <input class="input wide" id="fQ" placeholder="Search jobs (for example cleaner, driver, waiter)" aria-label="Search jobs">
+    <select class="input" id="fWhere" aria-label="Location"></select>
+    <select class="input" id="fCat" aria-label="Category"></select>
+    <select class="input" id="fPay" aria-label="Payment type"><option value="">Any payment</option><option value="hour">Hourly pay</option><option value="day">Daily pay</option><option value="month">Monthly pay</option></select>
+    <select class="input" id="fExp" aria-label="Experience"><option value="">Any experience</option><option value="none">No experience needed</option></select>
+    <select class="input" id="fHours" aria-label="Working hours"><option value="">Any hours</option><option value="4">Up to 4 hours</option><option value="6">Up to 6 hours</option><option value="8">Up to 8 hours</option></select>
+    <select class="input" id="fSort" aria-label="Sort by"><option value="new">Sort: Newest</option><option value="pay">Sort: Highest pay</option><option value="soon">Sort: Starts soonest</option></select>
+    <label><input type="checkbox" id="fNow"> <b>Can start now</b></label>
+    <label><input type="checkbox" id="fWeekend"> <b>Weekend jobs</b></label>
+    <label><input type="checkbox" id="fSmall"> <b>Hourly and daily only</b></label>
+  </div>
+  <p class="muted" style="margin-bottom:12px"><span id="count"></span> <button class="btn line-btn small" id="clear">Clear filters</button></p>
+  <div id="thanks" class="notice" role="status" hidden>Application sent! Track it in your <a data-go="dashboard" style="font-weight:800;cursor:pointer;text-decoration:underline">dashboard</a>.</div>
+  <div class="grid" id="jobList"></div>
+</div></div>
+
+<!-- ===== 5. EMPLOYERS PAGE ===== -->
+<div id="view-employers" data-view hidden><div class="wrap section">
+  <h2>Find the right people for your business</h2><p class="muted" style="margin-bottom:18px">Demo: everything is saved only in this browser.</p>
+  <div class="panel"><h3 style="margin-bottom:12px">1. Company profile</h3>
+    <label class="field">Company name<input class="input" id="coName"></label>
+    <label class="field">Contact number<input class="input" id="coPhone" inputmode="tel"></label>
+    <button class="btn green" id="saveCo">Save company</button> <span id="coMsg" role="status"></span></div>
+  <div class="panel"><h3 style="margin-bottom:12px">2. Post a job</h3><form id="postForm" novalidate>
+    <label class="field">Job title<input class="input" id="pTitle"></label>
+    <label class="field">Job description<textarea class="input" id="pDesc" rows="3"></textarea></label>
+    <label class="field">Location<select class="input" id="pPlace"></select></label>
+    <label class="field" id="pOtherBox" hidden>Type your place (any place in Uganda)<input class="input" id="pOther"></label>
+    <div class="filters" style="margin:0">
+      <label class="field">Pay is per<select class="input" id="pType"><option value="hour">Hour</option><option value="day">Day</option><option value="month">Month</option></select></label>
+      <label class="field">Pay (UGX)<input class="input" id="pPay" inputmode="numeric"></label>
+      <label class="field">Hours per day<input class="input" id="pHours" inputmode="numeric"></label>
+      <label class="field">Job date<input class="input" id="pDate" type="date"></label>
+      <label class="field">How long<input class="input" id="pDur" value="1 day"></label>
+      <label class="field">Category<select class="input" id="pCat"></select></label>
+      <label class="field">Workers needed<input class="input" id="pWorkers" type="number" min="1" value="1"></label>
+      <label class="field">Experience<select class="input" id="pExp"><option>Not required</option><option>1 year</option><option>2 years</option></select></label>
+    </div>
+    <label style="display:flex;gap:8px;font-weight:700;margin-bottom:14px"><input type="checkbox" id="pCv"> This job needs a CV (leave empty for small jobs)</label>
+    <div class="error" id="pErr"></div><button class="btn green">Publish job</button></form></div>
+  <div class="panel"><h3>3. My jobs</h3><div id="myJobs"></div></div>
+  <div class="panel"><h3>4. Applications received</h3><div id="myApps"></div></div>
+</div></div>
+
+<!-- ===== 6. JOB SEEKER DASHBOARD ===== -->
+<div id="view-dashboard" data-view hidden><div class="wrap section">
+  <h2>My dashboard</h2><p class="muted" style="margin-bottom:18px">Demo version: there is no password. Your details stay in this browser only.</p>
+  <div class="panel"><h3>My applications</h3><div id="dApps"></div></div>
+  <div class="panel"><h3>Saved jobs</h3><div id="dSaved"></div></div>
+  <div class="panel"><h3 style="margin-bottom:8px">My profile</h3><p class="muted" style="margin-bottom:12px">Fills in your applications faster. Do not write your National ID number here.</p>
+    <label class="field">Full name<input class="input" id="prName"></label><label class="field">Phone number<input class="input" id="prPhone" inputmode="tel"></label>
+    <label class="field">Where you live<input class="input" id="prLoc"></label><button class="btn green" id="saveProfile">Save profile</button> <span id="prMsg" role="status"></span></div>
+</div></div>
+
+<!-- ===== 7. CONTACT PAGE ===== -->
+<div id="view-contact" data-view hidden><div class="wrap section split" style="align-items:start">
+  <div><h2>Contact us</h2><p class="muted" style="margin-bottom:16px">We usually answer fastest on WhatsApp.</p>
+    <p>📞 <a class="phoneLink"><b class="phoneShown"></b></a></p><p>💬 WhatsApp: <a class="waLink" target="_blank" rel="noopener"><b class="phoneShown"></b></a></p>
+    <p>✉️ <span id="emailShown"></span></p><p>📍 <span id="placeShown"></span></p>
+    <a class="btn green waLink" style="margin:16px 0" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <iframe title="Map of the Entebbe Road area" style="width:100%;height:260px;border:0;border-radius:20px" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=32.50%2C0.18%2C32.62%2C0.32&layer=mapnik"></iframe></div>
+  <form class="panel" id="contactForm" novalidate><h3 style="margin-bottom:12px">Send a message</h3>
+    <label class="field">Your name<input class="input" id="cName"></label><label class="field">Phone (optional)<input class="input" id="cPhone" inputmode="tel"></label>
+    <label class="field">Message<textarea class="input" id="cMsg" rows="4"></textarea></label>
+    <div class="error" id="cErr"></div><div class="notice" id="cOk" hidden role="status">Thank you! Your message was saved (demo). For a fast answer use WhatsApp.</div><button class="btn green">Send message</button></form>
+</div></div>
+</main>
+
+<!-- ===== 8. FOOTER ===== -->
+<footer class="footer"><div class="wrap"><div class="fgrid">
+  <div><span class="logo light" id="logoFoot"></span><p style="margin-top:10px">Find work. Earn money. Move forward.</p></div>
+  <div><h4>Job seekers</h4><ul><li><a data-go="jobs">Find Jobs</a></li><li><a data-go="hourly">Hourly Jobs</a></li><li><a data-go="dashboard">My Dashboard</a></li></ul></div>
+  <div><h4>Employers</h4><ul><li><a data-go="employers">Post a Job</a></li><li><a data-go="contact">Contact Us</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a class="phoneLink phoneShown"></a></li><li><a class="waLink" target="_blank" rel="noopener">WhatsApp us</a></li><li class="placeShown"></li></ul></div>
+</div><p style="font-size:.8rem">© 2026 JOBLESS.COM. Demo version: jobs and data are stored only in your browser.</p></div></footer>
+
+<!-- Floating WhatsApp button (shows on every page) -->
+<a class="whatsapp waLink" target="_blank" rel="noopener" aria-label="Chat with JOBLESS.COM on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c2.200.9 2.200.6 2.600.6a2.200 2.200 0 0 0 1.500-1.100 1.800 1.800 0 0 0 .1-1.100c0-.1-.2-.2-.5-.3Z"/></svg></a>
+<div id="modalRoot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
