@@ -1,7 +1,7 @@
 import "./globals.css";
 
-const title = "JOBLESS.COM – Jobs in Kampala, Entebbe Road and across Uganda";
-const description = "Find hourly, daily and permanent jobs around Uganda. No CV needed for small jobs.";
+const title = "JOBLESS.COM – Find Local Workers & Services in Uganda";
+const description = "Choose whether you want work or need someone to get work done. Hourly, daily and weekly services across Uganda. No CV needed.";
 
 export const metadata = {
   title,

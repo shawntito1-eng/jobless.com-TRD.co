@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>JOBLESS.COM – Find Local Workers &amp; Services in Uganda</title>
+<meta name="description" content="Choose whether you want work or need someone to get work done. Hourly, daily and weekly services across Uganda. No CV needed.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== TOP NAVIGATION BAR ===== -->
+<header class="nav"><nav class="wrap nav-row" aria-label="Main menu">
+  <span class="logo" id="logoTop" role="link" tabindex="0" aria-label="JOBLESS.COM home"></span>
+  <div class="nav-right">
+    <span class="role-pill" id="roleBadge" hidden></span>
+    <ul class="links" id="links">
+      <li id="navBrowse" hidden><a href="#" data-go="browse">Browse Services</a></li>
+      <li id="navProfile" hidden><a href="#" data-go="profile">My Listing</a></li>
+      <li id="navSwitch" hidden><a href="#" id="switchRoleBtn">Switch Role / Sign Out</a></li>
+      <li id="navStart"><a href="#" class="btn gold small" data-go="role">Choose Role</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open or close menu" aria-expanded="false">☰</button>
+  </div>
+</nav></header>
+
+<main>
+
+<!-- ===== 1. ROLE CHOOSER (FIRST SCREEN EVERY USER SEES) ===== -->
+<div id="view-role" data-view>
+  <section class="hero hero-mvp">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">MVP · Starting in Kampala &amp; Entebbe Road</span>
+        <h1>Simple work. Direct calls.</h1>
+        <p class="lead">Choose what you are here to do first. No complicated forms, no CV required for workers.</p>
+      </div>
+
+      <div class="role-grid" role="group" aria-label="Choose your role">
+        <button type="button" class="role-card" id="pickCustomer">
+          <span class="role-icon" aria-hidden="true">🤝</span>
+          <h2>I need someone to do work</h2>
+          <p class="muted">Sign in with just your email, browse local service providers, and click to see their phone number and call them directly.</p>
+          <span class="btn gold role-cta">Continue as Customer →</span>
+        </button>
+
+        <button type="button" class="role-card worker-accent" id="pickWorker">
+          <span class="role-icon" aria-hidden="true">🛠️</span>
+          <h2>I want work</h2>
+          <p class="muted">No CV needed. Register with your email, location, price (hourly, daily or weekly), phone number and what you can do. You can also browse other services.</p>
+          <span class="btn green role-cta">Continue as Worker →</span>
+        </button>
+      </div>
+
+      <p class="demo-banner">
+        <strong>Demo MVP:</strong> Profiles and sign-ins are saved only in this browser right now (no real email verification yet).
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 style="text-align:center">How it works</h2>
+    <div class="steps" style="margin-top:18px">
+      <div class="step"><h3>Pick your role</h3><p class="muted">Tell us if you need work done (Customer) or want to offer your skills (Worker).</p></div>
+      <div class="step"><h3>Quick sign in</h3><p class="muted">Customers use just their email. Workers add basic details, their price and phone number — no CV.</p></div>
+      <div class="step"><h3>Click &amp; call directly</h3><p class="muted">Browse providers, click a card to reveal their phone number, and call them right from your phone.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 2. CUSTOMER SIGN IN (EMAIL ONLY) ===== -->
+<div id="view-auth-customer" data-view hidden>
+  <section class="wrap section">
+    <div class="auth-card panel">
+      <button type="button" class="back-link" data-go="role">← Back to role choice</button>
+      <h2>Sign in as Customer</h2>
+      <p class="muted" style="margin-bottom:18px">Enter your email to browse local service providers and see their phone numbers when you click a listing.</p>
+      <form id="customerForm" novalidate>
+        <label class="field">Email address
+          <input class="input" id="custEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <div class="error" id="custErr" role="alert"></div>
+        <button type="submit" class="btn green full-btn" style="margin-top:14px">Sign In &amp; Browse Services</button>
+      </form>
+      <p class="form-note">Demo note: there is no password or email confirmation code in this MVP yet. Your email stays in this browser only.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 3. WORKER SIGN IN & REGISTRATION (NO CV) ===== -->
+<div id="view-auth-worker" data-view hidden>
+  <section class="wrap section">
+    <div class="auth-card panel wide-auth">
+      <button type="button" class="back-link" data-go="role">← Back to role choice</button>
+      <h2 id="workerFormTitle">Worker Sign In &amp; Registration</h2>
+      <p class="muted" style="margin-bottom:18px"><strong>No CV needed.</strong> Tell customers who you are, where you work, what you can do, and how much you charge so they can call you directly.</p>
+
+      <form id="workerForm" novalidate>
+        <div class="form-grid">
+          <label class="field">Email address
+            <input class="input" id="wEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="field">Full name
+            <input class="input" id="wName" type="text" autocomplete="name" placeholder="e.g. Samuel Okello" required>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">Phone number (customers call this)
+            <input class="input" id="wPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0772 123 456" required>
+          </label>
+          <label class="field">Location
+            <select class="input" id="wLocation" required></select>
+          </label>
+        </div>
+
+        <label class="field" id="wOtherBox" hidden>Type your location (any place in Uganda)
+          <input class="input" id="wOtherLoc" type="text" placeholder="e.g. Mukono, Jinja, Mbarara">
+        </label>
+
+        <div class="form-grid">
+          <label class="field">Service category
+            <select class="input" id="wCategory" required></select>
+          </label>
+          <label class="field">Short title (what you offer)
+            <input class="input" id="wTitle" type="text" placeholder="e.g. Compound Cleaning &amp; Gardening" required>
+          </label>
+        </div>
+
+        <label class="field">Price you offer (UGX)
+          <div class="price-row">
+            <input class="input" id="wPrice" type="number" min="1" inputmode="numeric" placeholder="e.g. 25000" required>
+            <select class="input" id="wRateType" aria-label="Price period">
+              <option value="hour">Per Hour</option>
+              <option value="day" selected>Per Day</option>
+              <option value="week">Per Week</option>
+            </select>
+          </div>
+        </label>
+
+        <label class="field">What can you do? (short description)
+          <textarea class="input" id="wDesc" rows="3" placeholder="Briefly describe your skills, tools you bring, or days you are available." required></textarea>
+        </label>
+
+        <div class="error" id="workerErr" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn green" id="workerSubmitBtn">Register &amp; Continue</button>
+          <button type="button" class="btn line-btn" id="workerBrowseOnlyBtn" hidden>Go to Services</button>
+        </div>
+      </form>
+      <p class="form-note">Demo note: saved only in this browser. Your email is kept private and is not shown publicly on your card.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 4. BROWSE SERVICES PAGE (SHARED BY CUSTOMERS & WORKERS) ===== -->
+<div id="view-browse" data-view hidden>
+  <section class="wrap section">
+    <div class="browse-head">
+      <div>
+        <h2>Find a service provider</h2>
+        <p class="muted" id="browseGreeting"></p>
+      </div>
+      <div class="browse-head-actions">
+        <button type="button" class="btn green small" id="browseEditBtn" data-go="profile" hidden>Edit My Listing</button>
+      </div>
+    </div>
+
+    <div id="savedNotice" class="notice" role="status" hidden></div>
+
+    <!-- Search & Filters -->
+    <div class="filters">
+      <input class="input wide" id="fQ" type="search" placeholder="Search service or name (e.g. plumber, cleaner, driver, gardening)" aria-label="Search services">
+      <select class="input" id="fWhere" aria-label="Location"></select>
+      <select class="input" id="fCat" aria-label="Category"></select>
+      <select class="input" id="fRate" aria-label="Rate period">
+        <option value="">Any rate (hr / day / wk)</option>
+        <option value="hour">Hourly rate</option>
+        <option value="day">Daily rate</option>
+        <option value="week">Weekly rate</option>
+      </select>
+      <select class="input" id="fSort" aria-label="Sort by">
+        <option value="new">Sort: Newest</option>
+        <option value="low">Sort: Lowest price</option>
+        <option value="high">Sort: Highest price</option>
+      </select>
+    </div>
+
+    <div class="results-bar">
+      <span class="muted" id="count"></span>
+      <button type="button" class="btn line-btn small" id="clearFiltersBtn">Clear filters</button>
+    </div>
+
+    <p class="muted click-hint">Click <b>View Details &amp; Call</b> on any card to reveal full details and the provider's phone number.</p>
+
+    <div class="grid" id="providerList"></div>
+  </section>
+</div>
+
+<!-- ===== 5. MY PROFILE / ACCOUNT PAGE ===== -->
+<div id="view-profile" data-view hidden>
+  <section class="wrap section">
+    <div class="auth-card panel wide-auth">
+      <h2 id="profileHeading">My Account</h2>
+      <p class="muted" id="profileSummary" style="margin-bottom:18px"></p>
+
+      <!-- Worker listing summary -->
+      <div id="workerProfileBox" hidden>
+        <div class="panel soft-panel" id="myListingPreview"></div>
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="btn green" id="editWorkerListingBtn">Edit My Listing</button>
+          <button type="button" class="btn line-btn" data-go="browse">Browse Other Services</button>
+          <button type="button" class="btn danger-btn" id="deleteWorkerListingBtn">Delete My Listing</button>
+        </div>
+      </div>
+
+      <!-- Customer summary -->
+      <div id="customerProfileBox" hidden>
+        <div class="panel soft-panel">
+          <p>You are signed in as a <strong>Customer</strong>. You can browse services and call any provider directly.</p>
+        </div>
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="btn green" data-go="browse">Browse Services</button>
+          <button type="button" class="btn gold" id="becomeWorkerBtn">Also Offer My Skills (Worker)</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <button type="button" class="btn line-btn small" id="profileSignOutBtn">Switch Role / Sign Out</button>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer"><div class="wrap"><div class="fgrid">
+  <div>
+    <span class="logo light" id="logoFoot"></span>
+    <p style="margin-top:10px">Simple work. Direct calls. Starting in Kampala &amp; Entebbe Road.</p>
+  </div>
+  <div>
+    <h4>Get Started</h4>
+    <ul>
+      <li><a href="#" id="footCustomer">I need work done (Customer)</a></li>
+      <li><a href="#" id="footWorker">I want work (Worker)</a></li>
+    </ul>
+  </div>
+</div><p style="font-size:.8rem">© 2026 JOBLESS.COM · Demo MVP: data stays in your browser only.</p></div></footer>
+
+<!-- Provider Detail & Call Modal mounts here -->
+<div id="modalRoot"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
